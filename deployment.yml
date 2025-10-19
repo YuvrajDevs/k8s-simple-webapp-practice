@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-website-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: my-website #Deployment use this to find pods to be managed
+  template:
+    metadata:
+      labels:
+        app: my-website
+    spec:
+      containers:
+      - name: website-container
+        image: yuvrajdevs/my-first-k8s-app:1.0
+        ports:
+        - containerPort: 80 #nginx listens on this port
